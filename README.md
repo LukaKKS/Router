@@ -30,7 +30,7 @@ The Router implements a two-stage selection process:
 ```
 Router/
 ├── config/
-│   └── router_config.yaml      # Configuration and hyperparameters
+│   └── mmlu_config.yaml        # Configuration and hyperparameters (MMLU dataset)
 ├── data/
 │   └── prototypes/             # Prototype embeddings
 │       ├── block_prototypes.npy
@@ -64,7 +64,7 @@ pip install numpy pyyaml sentence-transformers torch
 from src.router import Router
 
 # Initialize router
-router = Router(config_path="config/router_config.yaml")
+router = Router(config_path="config/mmlu_config.yaml")
 
 # Route a question
 question = "What is the derivative of x^2 + 3x + 5?"
@@ -87,7 +87,7 @@ print(f"  Role:  {result['uncertainty']['role_uncertainty']:.4f}")
 
 ## 🔧 Configuration
 
-Key hyperparameters in `config/router_config.yaml`:
+Key hyperparameters in `config/mmlu_config.yaml`:
 
 ### Stage-0
 - `alpha`: Mixing weight for embeddings (default: 0.5)
@@ -237,7 +237,7 @@ where:
 ## 🛠️ Development
 
 ### Adding New Blocks/Roles
-1. Edit `config/router_config.yaml`
+1. Edit `config/mmlu_config.yaml`
 2. Add block definition and role mapping
 3. Add prototype descriptions
 4. Regenerate prototypes (will auto-generate on next run)
